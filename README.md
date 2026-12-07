@@ -46,7 +46,18 @@ volta, em segundos:
 O circuito de avaliação é o Autódromo José Carlos Pace reduzido a 25%, **nunca
 observado durante o treinamento**. No circuito de treinamento as três condições
 são equivalentes; a diferença aparece apenas na transferência para geometria
-não observada. Os dados brutos das execuções não estão versionados aqui.
+não observada.
+
+### Dados
+
+As medições individuais que originaram essa tabela estão em
+**[`dados/replicas_por_semente.csv`](dados/replicas_por_semente.csv)**: uma
+linha por execução avaliada — 3 condições × 8 sementes × 2 circuitos, 48
+linhas. Cada média acima é a média de `ritmo_s` das oito sementes da condição.
+
+[`dados/README.md`](dados/README.md) descreve as colunas, traz o script que
+recalcula as médias e os desvios a partir do CSV, e mostra como os índices de
+desempenho e a lacuna de transferência são derivados.
 
 ## Requisitos
 
@@ -190,6 +201,7 @@ Passando `--voltas=<caminho.csv>` grava um CSV; sem isso, imprime no console.
 
 ```
 addons/godot_rl_agents/   plugin de RL: sync, controladores, sensores, ONNX
+dados/                    medições por semente que originaram as tabelas do TCC
 pistas/                   traçados alternativos (Curve3D) carregados por --pista
 scenes/car/               veículo, controlador de IA, cronômetro, trajetória
 scenes/track/             pista procedural, cenário e troca de traçado
